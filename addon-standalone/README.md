@@ -6,7 +6,11 @@ Send and receive SMS messages using a GSM modem with Home Assistant.
 
 **The HACS integration is deprecated and broken since Home Assistant 2026.3.0 / OS 17.1.**
 
-The pre-built `python-gammu` wheels are no longer available, so the HACS integration can no longer be installed. **This add-on is the recommended replacement.**
+The pre-built `python-gammu` wheels are no longer available, so the HACS integration can no longer be installed. Use one of the add-ons from this repository instead.
+
+## ℹ️ Recommended Add-on
+
+This Standalone add-on is **not under active development**. The recommended add-on is **GSM SMS Gateway Enhanced** (same repository), which receives new features and fixes. See the [repository README](https://github.com/BigThunderSR/ha-legacy-gsm-sms#home-assistant-add-ons) for a comparison.
 
 If you previously had the HACS integration installed:
 

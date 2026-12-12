@@ -11,7 +11,7 @@ This integration allows you to send and receive SMS messages using a GSM modem c
 Add this repository to Home Assistant as an add-on repository and install one of:
 
 - **GSM SMS Gateway Enhanced** ⭐ — **Recommended.** Enhanced add-on with MQTT discovery, USSD, network diagnostics, and more
-- **Legacy GSM SMS** — Simpler add-on with HTTP API
+- **Legacy GSM SMS (Standalone)** — Simpler add-on with HTTP API (not under active development)
 
 See the [full README](https://github.com/BigThunderSR/ha-legacy-gsm-sms) for details.
 

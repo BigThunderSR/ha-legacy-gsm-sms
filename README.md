@@ -4,7 +4,7 @@
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg?label=HACS)](https://github.com/hacs/integration)
 [![HACS Version](https://img.shields.io/github/manifest-json/v/BigThunderSR/ha-legacy-gsm-sms?filename=custom_components%2Flegacy_gsm_sms%2Fmanifest.json&label=HACS%20Version&color=blue&cacheSeconds=0)](https://github.com/BigThunderSR/ha-legacy-gsm-sms)
 [![GSM Gateway Enhanced Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FBigThunderSR%2Fha-legacy-gsm-sms%2Fmain%2Faddon-gsm-gateway%2Fconfig.yaml&query=%24.version&label=GSM%20Gateway%20Enhanced&color=green&cacheSeconds=0)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBigThunderSR%2Fha-legacy-gsm-sms)
-[![Home Assistant Add-on Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FBigThunderSR%2Fha-legacy-gsm-sms%2Fmain%2Faddon-standalone%2Fconfig.yaml&query=%24.version&label=Home%20Assistant%20Add-on%20Version&color=blue&cacheSeconds=0)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBigThunderSR%2Fha-legacy-gsm-sms)
+[![Home Assistant Add-on Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FBigThunderSR%2Fha-legacy-gsm-sms%2Fmain%2Faddon-standalone%2Fconfig.yaml&query=%24.version&label=Legacy%20GSM%20SMS%20%28Standalone%29&color=blue&cacheSeconds=0)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBigThunderSR%2Fha-legacy-gsm-sms)
 
 Send and receive SMS messages using a GSM modem connected to your Home Assistant instance, with sensors for monitoring signal strength and network status.
 
@@ -32,18 +32,29 @@ Multiple installation methods are available:
 
 - **[Home Assistant Add-ons](#home-assistant-add-ons)** (two options available - **recommended**):
   - **[GSM SMS Gateway Enhanced](#gsm-sms-gateway-enhanced-add-on--recommended)** ⭐ - Enhanced add-on with MQTT discovery, USSD, network diagnostics, and more
-  - **[Legacy GSM SMS](#legacy-gsm-sms-add-on)** - Standard add-on with HTTP API
+  - **[Legacy GSM SMS (Standalone)](#legacy-gsm-sms-standalone-add-on)** - Simpler add-on with HTTP API (not under active development)
 - ~~**[HACS Integration](#hacs-integration-deprecated)**~~ - **Deprecated** — broken since HA 2026.3.0
 
 ## Home Assistant Add-ons
 
 Two add-on options are available. **The Enhanced add-on is recommended** for most users.
 
+Adding this repository shows these add-ons in the Add-on Store:
+
+| Add-on Store name | Folder | Status |
+| --- | --- | --- |
+| **GSM SMS Gateway Enhanced** ⭐ | `addon-gsm-gateway` | **Recommended.** Actively developed (Gammu, MQTT, REST API) |
+| **Legacy GSM SMS (Standalone)** | `addon-standalone` | Available, not under active development (AT commands via pyserial, HTTP API) |
+| TEST - GSM SMS Gateway (Current Development) | `addon-test-current` | Test build of Enhanced — not for general use |
+| SMS Gammu Gateway (PavelVe Test) | `addon-test-pavelve` | Test variant — not for general use |
+| Legacy GSM SMS (Test) | `addon-test-version` | Old Standalone prototype — do not use |
+| Z Legacy GSM SMS (Old/Test - DO NOT USE) | `z-addon-old-test` | Deprecated — do not use |
+
 ### GSM SMS Gateway Enhanced Add-on ⭐ (Recommended)
 
 [![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBigThunderSR%2Fha-legacy-gsm-sms)
 
-**Version 2.1.0** - Enhanced add-on with advanced features and diagnostics.
+Enhanced add-on with advanced features and diagnostics.
 
 **Credits:** Based on [PavelVe's SMS Gammu Gateway](https://github.com/PavelVe/hassio-addons) and [pajikos's gammu-sms-gateway](https://github.com/pajikos/gammu-sms-gateway), enhanced with additional diagnostic capabilities.
 
@@ -75,9 +86,11 @@ Two add-on options are available. **The Enhanced add-on is recommended** for mos
 
 Refer to [addon-gsm-gateway/README.md](addon-gsm-gateway/README.md) for detailed documentation, configuration options, and troubleshooting.
 
-### Legacy GSM SMS Add-on
+### Legacy GSM SMS (Standalone) Add-on
 
-The standard add-on provides a simpler HTTP API-based solution for SMS messaging:
+> **Note:** This add-on is not under active development. New features go into the [Enhanced add-on](#gsm-sms-gateway-enhanced-add-on--recommended).
+
+The Standalone add-on provides a simpler HTTP API-based solution for SMS messaging. It talks to the modem with AT commands directly (no Gammu):
 
 **Features:**
 
@@ -89,7 +102,7 @@ The standard add-on provides a simpler HTTP API-based solution for SMS messaging
 **Installation:**
 
 1. Add this repository to Home Assistant (use button above)
-2. Install the "Legacy GSM SMS" add-on from the Add-on Store
+2. Install the "Legacy GSM SMS (Standalone)" add-on from the Add-on Store
 3. Configure and start the add-on (refer to the Documentation tab)
 
 **⚠️ Important:** Do not run multiple add-ons or the HACS integration simultaneously - they will conflict when accessing the GSM modem's serial device. Choose only one installation method.

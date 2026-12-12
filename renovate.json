@@ -61,9 +61,7 @@
     },
     {
       "matchManagers": [
-        "npm",
-        "yarn",
-        "pnpm"
+        "npm"
       ],
       "matchCategories": [
         "js"

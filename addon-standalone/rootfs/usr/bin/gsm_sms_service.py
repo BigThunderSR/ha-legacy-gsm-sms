@@ -7,11 +7,13 @@ issue. SMS reception will need to be implemented via unsolicited +CMTI
 notifications in a future update. SMS sending functionality works fine.
 """
 
+import csv
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import logging
 import os
+import re
 import sys
 from threading import Lock, Thread
 import time
@@ -45,6 +47,52 @@ GSM7_ALPHABET = (
     "¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§"
     "¿abcdefghijklmnopqrstuvwxyzäöñüà"
 )
+
+_HEX_RE = re.compile(r"[0-9A-Fa-f]+")
+
+
+def parse_cmgr_header(line):
+    """Split a +CMGR header into fields, keeping quoted commas (timestamps) intact."""
+    payload = line.split(":", 1)[1].strip()
+    return next(csv.reader([payload], skipinitialspace=True))
+
+
+def is_ucs2_dcs(dcs):
+    """Return True if a 3GPP TS 23.038 data coding scheme indicates UCS2."""
+    if not dcs & 0x80:
+        return (dcs & 0x0C) == 0x08
+    return (dcs & 0xF0) == 0xE0
+
+
+def decode_ucs2_text(text, udhi=False):
+    """Decode text-mode UCS2 hex payload; return the input unchanged if it isn't valid."""
+    hex_text = text.strip().strip('"')
+    if len(hex_text) % 2 or not _HEX_RE.fullmatch(hex_text):
+        return text
+    data = bytes.fromhex(hex_text)
+    if udhi and data:
+        data = data[1 + data[0] :]
+    try:
+        return data.decode("utf-16-be")
+    except UnicodeDecodeError:
+        return text
+
+
+def decode_sms_text(header_fields, text):
+    """Decode SMS-DELIVER text using the DCS reported by AT+CSDH=1, if present.
+
+    Deliver header with CSDH=1: stat,oa,alpha,scts,tooa,fo,pid,dcs,sca,tosca,length
+    """
+    if len(header_fields) < 8 or not header_fields[0].startswith("REC"):
+        return text
+    try:
+        fo = int(header_fields[5])
+        dcs = int(header_fields[7])
+    except ValueError:
+        return text
+    if not is_ucs2_dcs(dcs):
+        return text
+    return decode_ucs2_text(text, udhi=bool(fo & 0x40))
 
 
 class GSMModem:
@@ -226,6 +274,7 @@ class GSMModem:
             ("ATZ", "Reset modem", 3),
             ("ATE0", "Disable echo", 2),
             ("AT+CMGF=1", "Set SMS text mode", 2),
+            ("AT+CSDH=1", "Show SMS header details (DCS)", 2),
             ("AT+CNMI=2,1,0,0,0", "Enable SMS notifications", 2),
             ("AT+CREG=2", "Enable network registration with location info", 2),
         ]
@@ -482,6 +531,12 @@ class GSMModem:
                         number = header_parts[1].strip().strip('"')
                         # Message text is on subsequent lines
                         message = "\n".join(lines[1:]).strip()
+                        try:
+                            message = decode_sms_text(
+                                parse_cmgr_header(lines[0]), message
+                            )
+                        except Exception as e:
+                            _LOGGER.debug(f"Could not decode SMS text: {e}")
 
                         # Delete the message
                         self.write_command(f"AT+CMGD={index}", timeout=2)

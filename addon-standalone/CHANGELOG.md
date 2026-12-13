@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+
+### Added
+
+- Received UCS2 SMS (e.g. Chinese, emoji) are decoded to text instead of hex in the `legacy_gsm_sms_received` event. Detection uses the data coding scheme reported via `AT+CSDH=1`, so numeric messages such as verification codes are not affected.
+
 ## v1.0.0
 
 ### Initial Release

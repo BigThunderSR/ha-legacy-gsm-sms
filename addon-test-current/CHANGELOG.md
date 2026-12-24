@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.21.1-test] - 2026-12-24
+
+### Changed
+
+- Gammu 1.45.0 → 1.45.3 and python-gammu 3.5.0 → 3.5.2
+- The `5000/tcp` port description now says it must be set to reach the API and Swagger UI outside Ingress
+
 ## [2.21.0-test] - 2026-10-18
 
 ### Changed
